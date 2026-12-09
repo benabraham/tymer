@@ -38,7 +38,7 @@ jobs:
       # v6 narrowed that to npm only — so with pnpm nothing is cached here and
       # this step does not need to run after the pnpm setup below.
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -74,7 +74,7 @@ jobs:
       # so there is no setup-python step and no second place to bump it.
       # shellcheck needs nothing: it is preinstalled on the ubuntu runners.
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
 
