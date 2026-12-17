@@ -4,14 +4,13 @@
  * Defensive against missing/empty periods.
  */
 
-import type { TargetedKeyboardEvent } from 'preact'
 import { useEffect, useMemo, useRef } from 'preact/hooks'
 import { clocksVisible } from '../../../lib/clocks'
 import { compactMode } from '../../../lib/compact'
 import { deadlineOccurrences } from '../../../lib/deadline'
 import { msToMinutes } from '../../../lib/format'
 import { Schedule } from '../../../lib/schedule'
-import { autoEditIndex, sessionStartTimestamp, timerDuration, timerState } from '../../../lib/timer'
+import { sessionStartTimestamp, timerDuration, timerState } from '../../../lib/timer'
 import { TimelineDeadline } from './timeline-deadline'
 import { calculateTimelineMinutes, getTimelineData } from './timeline-logic'
 import { TimelinePeriod } from './timeline-period'
@@ -23,14 +22,6 @@ export const Timeline = () => {
     useEffect(() => {
         timelineRef.current?.focus()
     }, [])
-
-    // Handle Enter key when timeline is focused
-    const handleKeyDown = (event: TargetedKeyboardEvent<HTMLDivElement>) => {
-        if (event.key === 'Enter' && Schedule.currentPeriodIndex.value !== null) {
-            event.preventDefault()
-            autoEditIndex.value = Schedule.currentPeriodIndex.value
-        }
-    }
 
     // Memoize timeline periods for performance. Updates on timer state change.
     const timelinePeriods = useMemo(
@@ -72,7 +63,6 @@ export const Timeline = () => {
             }`}
             style={`--total-minutes: ${totalMinutes}`}
             tabIndex={0}
-            onKeyDown={handleKeyDown}
         >
             {timelinePeriods.map(props => (
                 <TimelinePeriod {...props} />
