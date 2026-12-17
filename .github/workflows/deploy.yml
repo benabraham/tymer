@@ -48,13 +48,9 @@ jobs:
       # through npm — the path that shipped a placeholder binary for pnpm
       # 11.13.0 and failed later with a bare `This: not found`.
       #
-      # The one action here younger than the 7-day soak rule (released
-      # 2026-08-04). Taken deliberately: v1 is the npm-install architecture v2
-      # exists to replace, so waiting would have meant migrating twice.
-      #
       # No `version` input on purpose: the action reads `packageManager` from
       # package.json, which is the single place the pnpm version is declared.
-      # It requires pnpm >= 11; this repo is on 12.18.0. No `runtime` input
+      # It requires pnpm >= 11. No `runtime` input
       # either — that would make package.json a second source of the Node
       # version, and `.nvmrc` above is meant to be the only one.
       #
