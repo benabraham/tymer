@@ -43,7 +43,7 @@
     "preact": "^11.3.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@preact/preset-vite": "^2.10.6",
     "@testing-library/jest-dom": "^8.0.0",
     "@types/howler": "^2.2.13",
